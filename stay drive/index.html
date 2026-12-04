@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAY & DRIVE | Nile Grand Hotel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar">
+            <h2>STAY & DRIVE</h2>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#hotel">عن الفندق</a></li>
+                <li><a href="#rooms">الغرف</a></li>
+                <li><a href="#hotel-cars">السيارات</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#booking">الحجز</a></li>
+                <li><a href="login.html">إدارة الفندق</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <h1>Welcome to STAY & DRIVE</h1>
+        <p>احجز إقامتك واستمتع بخدماتنا المميزة</p>
+        <a href="#booking" class="btn">احجز الآن</a>
+    </section>
+
+    <!-- ABOUT HOTEL -->
+    <section id="hotel" class="section">
+        <h2>عن الفندق</h2>
+
+        <img
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000"
+            alt="صورة الفندق"
+            class="hotel-image"
+        >
+
+        <p>
+            مرحباً بك في Nile Grand Hotel.
+            نقدم لك إقامة مريحة وخدمات مميزة،
+            مع إمكانية حجز السيارات لتسهيل رحلتك.
+        </p>
+    </section>
+
+    <!-- ROOMS -->
+    <section id="rooms" class="section">
+        <h2>الغرف المتاحة</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600" alt="Standard Room">
+                <h3>Standard Room</h3>
+                <p>غرفة عادية مريحة</p>
+                <h4>1500 EGP / Night</h4>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600" alt="Deluxe Room">
+                <h3>Deluxe Room</h3>
+                <p>غرفة ديلوكس بإطلالة مميزة</p>
+                <h4>2200 EGP / Night</h4>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600" alt="Family Suite">
+                <h3>Family Suite</h3>
+                <p>جناح عائلي واسع</p>
+                <h4>3500 EGP / Night</h4>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HOTEL CARS -->
+    <section id="hotel-cars" class="section">
+        <h2>سيارات الفندق</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" alt="Economy Car">
+                <h3>Economy Car</h3>
+                <p>سيارة اقتصادية للتنقل</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" alt="Luxury Car">
+                <h3>Luxury Car</h3>
+                <p>سيارة فاخرة لرحلتك</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600" alt="Family Car">
+                <h3>Family Car</h3>
+                <p>سيارة مناسبة للعائلات</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+        <h2>خدماتنا</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Room Service</h3>
+                <p>خدمة الغرف على مدار اليوم</p>
+            </div>
+
+            <div class="card">
+                <h3>Car Rental</h3>
+                <p>تأجير السيارات للتنقل</p>
+            </div>
+
+            <div class="card">
+                <h3>Free Wi-Fi</h3>
+                <p>إنترنت مجاني للنزلاء</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ROOM BOOKING -->
+    <section id="booking" class="section">
+        <h2>حجز الغرف</h2>
+
+        <form id="bookingForm">
+
+            <label for="customerName">الاسم</label>
+            <input type="text" id="customerName" placeholder="اكتبي اسمك" required>
+
+            <label for="roomType">نوع الغرفة</label>
+            <select id="roomType" required>
+                <option value="">اختاري الغرفة</option>
+                <option value="1500">Standard Room</option>
+                <option value="2200">Deluxe Room</option>
+                <option value="3500">Family Suite</option>
+            </select>
+
+            <label for="checkIn">تاريخ الوصول</label>
+            <input type="date" id="checkIn" required>
+
+            <label for="checkOut">تاريخ المغادرة</label>
+            <input type="date" id="checkOut" required>
+
+            <button type="submit" class="btn">تأكيد الحجز</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <!-- C++ CALCULATOR -->
+        <div class="booking-calculator">
+
+            <h2>حساب تكلفة الإقامة</h2>
+
+            <label for="calcRoomType">اختاري نوع الغرفة</label>
+
+            <select id="calcRoomType">
+                <option value="1500">غرفة عادية - 1500 جنيه</option>
+                <option value="2200">غرفة ديلوكس - 2200 جنيه</option>
+                <option value="3500">جناح عائلي - 3500 جنيه</option>
+            </select>
+
+            <label for="calcNights">عدد الليالي</label>
+
+            <input
+                type="number"
+                id="calcNights"
+                min="1"
+                step="1"
+                placeholder="عدد الليالي"
+                required
+            >
+
+            <button
+                type="button"
+                class="btn"
+                onclick="showBookingTotal()"
+            >
+                احسبي تكلفة الإقامة
+            </button>
+
+            <h3 id="bookingResult"></h3>
+
+        </div>
+    </section>
+
+    <!-- CAR BOOKING -->
+    <section class="section">
+        <h2>حجز سيارة</h2>
+
+        <form id="carForm">
+
+            <label for="carCustomerName">الاسم</label>
+            <input type="text" id="carCustomerName" placeholder="اكتبي اسمك" required>
+
+            <label for="pickup">مكان الاستلام</label>
+            <input type="text" id="pickup" placeholder="مكان الاستلام" required>
+
+            <label for="destination">الوجهة</label>
+            <input type="text" id="destination" placeholder="اكتبي الوجهة" required>
+
+            <label for="carDateTime">موعد الرحلة</label>
+            <input type="datetime-local" id="carDateTime" required>
+
+            <label for="carType">نوع السيارة</label>
+            <select id="carType" required>
+                <option value="">اختاري السيارة</option>
+                <option value="Economy">Economy Car</option>
+                <option value="Luxury">Luxury Car</option>
+                <option value="Family">Family Car</option>
+            </select>
+
+            <button type="submit" class="btn">حجز السيارة</button>
+
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 STAY & DRIVE - All Rights Reserved</p>
+    </footer>
+
+    <!-- LOAD C++ MODULE FIRST -->
+    <script src="booking.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

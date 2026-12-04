@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAY & DRIVE | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2>STAY & DRIVE</h2>
+        <ul>
+            <li><a href="index.html">العودة للموقع</a></li>
+            <li><a href="#dashboard">لوحة الإدارة</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="section" id="dashboard">
+
+    <h1>لوحة إدارة الفندق</h1>
+
+    <button onclick="logoutAdmin()" class="delete-btn">
+        تسجيل الخروج
+    </button>
+
+    <p>إدارة حجوزات الغرف والسيارات</p>
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+            <h2 id="totalBookings">0</h2>
+            <p>إجمالي الحجوزات</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="roomBookings">0</h2>
+            <p>حجوزات الغرف</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="carBookings">0</h2>
+            <p>حجوزات السيارات</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="totalRevenue">0 EGP</h2>
+            <p>إجمالي الإيرادات المتوقعة</p>
+        </div>
+
+    </div>
+
+    <div class="admin-box">
+
+        <h2>جميع الحجوزات</h2>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>العميل</th>
+                        <th>نوع الحجز</th>
+                        <th>التفاصيل</th>
+                        <th>السعر</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingsTable"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage"></p>
+
+    </div>
+
+    <a href="index.html" class="btn">العودة للموقع</a>
+
+</section>
+
+<footer>
+    <p>© 2026 STAY & DRIVE</p>
+</footer>
+
+<script>
+
+// التأكد من تسجيل دخول المدير
+if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.replace("login.html");
+}
+
+// أسعار السيارات
+const carPrices = {
+    "Economy": 500,
+    "Luxury": 1000,
+    "Family": 750
+};
+
+// قراءة الحجوزات
+function getBookings() {
+    try {
+        return JSON.parse(localStorage.getItem("hotelBookings")) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// حفظ الحجوزات
+function saveBookings(bookings) {
+    localStorage.setItem("hotelBookings", JSON.stringify(bookings));
+}
+
+// حساب سعر الحجز
+function getBookingPrice(booking) {
+
+    if (booking.type === "Room") {
+
+        let price = Number(booking.totalPrice);
+
+        if (Number.isFinite(price) && price > 0) {
+            return price;
+        }
+
+        const start = new Date(booking.checkin + "T00:00:00");
+        const end = new Date(booking.checkout + "T00:00:00");
+
+        const nights = Math.round(
+            (end - start) / (1000 * 60 * 60 * 24)
+        );
+
+        price = Number(booking.room) * nights;
+
+        return Number.isFinite(price) && price > 0 ? price : 0;
+    }
+
+    if (booking.type === "Car") {
+
+        const price = Number(booking.carPrice);
+
+        if (Number.isFinite(price) && price > 0) {
+            return price;
+        }
+
+        return carPrices[booking.carType] || 0;
+    }
+
+    return 0;
+}
+
+// حساب الإيرادات من الحجوزات المقبولة
+function calculateRevenue(bookings) {
+
+    return bookings.reduce((total, booking) => {
+
+        if (booking.status !== "Accepted") {
+            return total;
+        }
+
+        return total + getBookingPrice(booking);
+
+    }, 0);
+}
+
+// تحديث حالة الحجز
+function updateStatus(id, status) {
+
+    const bookings = getBookings();
+
+    const updated = bookings.map(booking => {
+
+        if (String(booking.id) === String(id)) {
+            booking.status = status;
+        }
+
+        return booking;
+    });
+
+    saveBookings(updated);
+    displayBookings();
+}
+
+// حذف الحجز
+function deleteBooking(id) {
+
+    const bookings = getBookings();
+
+    const updated = bookings.filter(
+        booking => String(booking.id) !== String(id)
+    );
+
+    saveBookings(updated);
+    displayBookings();
+}
+
+// إضافة خلية للجدول
+function addCell(row, value) {
+
+    const cell = document.createElement("td");
+    cell.textContent = value || "-";
+    row.appendChild(cell);
+}
+
+// عرض الحجوزات والإحصائيات
+function displayBookings() {
+
+    const bookings = getBookings();
+
+    const table = document.getElementById("bookingsTable");
+
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    table.innerHTML = "";
+
+    // الإحصائيات
+    document.getElementById("totalBookings").textContent =
+        bookings.length;
+
+    document.getElementById("roomBookings").textContent =
+        bookings.filter(b => b.type === "Room").length;
+
+    document.getElementById("carBookings").textContent =
+        bookings.filter(b => b.type === "Car").length;
+
+    // الإيرادات
+    document.getElementById("totalRevenue").textContent =
+        calculateRevenue(bookings).toLocaleString("en-US") + " EGP";
+
+    if (bookings.length === 0) {
+        emptyMessage.textContent = "لا توجد حجوزات حتى الآن";
+        return;
+    }
+
+    emptyMessage.textContent = "";
+
+    bookings.forEach(booking => {
+
+        const row = document.createElement("tr");
+
+        const details = booking.type === "Room"
+            ? `الغرفة: ${booking.room} | الوصول: ${booking.checkin} | المغادرة: ${booking.checkout}`
+            : `السيارة: ${booking.carType} | من: ${booking.pickup} | إلى: ${booking.destination}`;
+
+        addCell(row, booking.name);
+
+        addCell(
+            row,
+            booking.type === "Room" ? "حجز غرفة" : "حجز سيارة"
+        );
+
+        addCell(row, details);
+
+        addCell(
+            row,
+            getBookingPrice(booking).toLocaleString("en-US") + " EGP"
+        );
+
+        const statusCell = document.createElement("td");
+
+        const statusNames = {
+            Pending: "قيد الانتظار",
+            Accepted: "مقبول",
+            Rejected: "مرفوض"
+        };
+
+        statusCell.textContent =
+            statusNames[booking.status] || "قيد الانتظار";
+
+        row.appendChild(statusCell);
+
+        const actionsCell = document.createElement("td");
+
+        // زر القبول
+        const acceptButton = document.createElement("button");
+
+        acceptButton.textContent = "قبول";
+        acceptButton.className = "btn";
+        acceptButton.style.margin = "4px";
+
+        acceptButton.addEventListener("click", () => {
+            updateStatus(booking.id, "Accepted");
+        });
+
+        // زر الرفض
+        const rejectButton = document.createElement("button");
+
+        rejectButton.textContent = "رفض";
+        rejectButton.className = "delete-btn";
+        rejectButton.style.margin = "4px";
+
+        rejectButton.addEventListener("click", () => {
+            updateStatus(booking.id, "Rejected");
+        });
+
+        // زر الحذف
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "حذف";
+        deleteButton.className = "delete-btn";
+        deleteButton.style.margin = "4px";
+
+        deleteButton.addEventListener("click", () => {
+            deleteBooking(booking.id);
+        });
+
+        actionsCell.appendChild(acceptButton);
+        actionsCell.appendChild(rejectButton);
+        actionsCell.appendChild(deleteButton);
+
+        row.appendChild(actionsCell);
+        table.appendChild(row);
+
+    });
+}
+
+// تسجيل الخروج
+function logoutAdmin() {
+
+    sessionStorage.removeItem("adminLoggedIn");
+
+    window.location.href = "login.html";
+}
+
+// تشغيل الصفحة
+displayBookings();
+
+</script>
+
+</body>
+</html>
